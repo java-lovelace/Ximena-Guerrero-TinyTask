@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 
 @RestController
-@RequestMapping("/tasks")
+@RequestMapping("/api/todos")
 public class TinyTaskController {
 
     @Autowired
@@ -40,6 +40,28 @@ public class TinyTaskController {
     public void deleteTask(@PathVariable int id) {
         tinyTaskService.deleteById(id);
     }
+
+
+    @PutMapping("/{id}/toggle")
+    public TinyTask toggleTask(@PathVariable int id) {
+
+        TinyTask task = getTaskById(id);
+
+
+        if (task == null) {
+
+            throw new RuntimeException("Task not found");
+        }
+
+        task.setDone(!task.isDone());
+
+        return tinyTaskService.save(task);
+    }
 }
+
+
+
+
+// ...
 
 
